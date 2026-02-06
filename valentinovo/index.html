@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+<style>
+  body {
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; margin: 0;
+    background: #fff5f8;
+    font-family: Arial, sans-serif;
+    user-select: none;
+  }
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+  }
+  h1 { margin-bottom: 20px; color: #333; }
+  button {
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    position: relative;
+  }
+  .yes { background: #ff6b81; color: white; }
+  .no { background: #eee; color: #333; position: absolute; left: 60%; top: 60%; }
+  .emoji-wrap { display: none; flex-direction: column; gap: 15px; }
+  .big-emoji { font-size: 100px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine?</h1>
+  <div class="buttons">
+    <button id="yes" class="yes">Yes</button>
+    <button id="no" class="no">No</button>
+  </div>
+  <div class="emoji-wrap" id="result">
+    <div class="big-emoji">🥰</div>
+    <div>Yay! You said yes!</div>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const result = document.getElementById('result');
+const card = document.querySelector('.card');
+
+function moveNo() {
+  const cardRect = card.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+  const maxX = cardRect.width - btnRect.width;
+  const maxY = cardRect.height - btnRect.height;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+}
+
+noBtn.addEventListener('mouseover', moveNo);
+noBtn.addEventListener('touchstart', moveNo);
+
+yesBtn.addEventListener('click', () => {
+  document.querySelector('.buttons').style.display = 'none';
+  result.style.display = 'flex';
+});
+</script>
+
+</body>
+</html>
